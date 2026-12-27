@@ -44,6 +44,6 @@ features:
   <p>
     更新动态与交流请关注公众号 <strong>「拾级伴学」</strong> ·
     <a href="/listen/faq">常见问题与反馈</a> ·
-    <a href="/sponsor">支持项目</a>
+    <a href="https://xtbox.top/sponsor">支持项目</a>
   </p>
 </div>

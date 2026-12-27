@@ -17,12 +17,11 @@ export default defineConfig({
     siteTitle: 'XTBox 文档',
 
     nav: [
-      { text: '首页', link: '/' },
-      { text: '拾级伴听与远控', link: '/listen/', activeMatch: '/listen/' },
-      { text: '打开拾级远控', link: 'https://listen.xtbox.top' },
-      { text: '主站', link: 'https://xtbox.top' },
-      { text: '支持项目', link: '/sponsor' },
-      { text: 'GitHub', link: 'https://github.com/buycs/listen' }
+      { text: '拾级伴听', link: '/listen/', activeMatch: '/listen/' },
+      { text: '下载中心', link: 'https://xtbox.top/download' },
+      { text: '拾级远控', link: 'https://listen.xtbox.top' },
+      { text: '支持项目', link: 'https://xtbox.top/sponsor' },
+      { text: '返回主站', link: 'https://xtbox.top' }
     ],
 
     // 按路径前缀独立配置侧边栏，后续新增其他产品互不干扰
@@ -32,7 +31,6 @@ export default defineConfig({
           text: '拾级伴听 & 拾级远控',
           items: [
             { text: '5 分钟快速上手', link: '/listen/' },
-            { text: '下载与安装', link: '/listen/download' },
             { text: '安装、权限与后台保活', link: '/listen/install-keepalive' },
             { text: '音频接入：本地 / 网盘 / OpenList', link: '/listen/library' },
             { text: '排课计划与定时熏听', link: '/listen/schedule' },
