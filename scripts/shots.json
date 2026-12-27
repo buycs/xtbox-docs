@@ -95,9 +95,9 @@
         },
         {
           "index": 3,
-          "label": "离线缓存",
-          "match_type": "text_any",
-          "values": ["离线缓存", "已缓存到本地"]
+          "label": "播放整个目录",
+          "match_type": "text",
+          "value": "播放整个目录"
         }
       ]
     },
@@ -258,7 +258,7 @@
     {
       "id": "09-web-pairing-drawer",
       "platform": "web",
-      "viewport": { "width": 430, "height": 900 },
+      "viewport": { "width": 430, "height": 1120 },
       "doc_file": "docs/listen/remote.md",
       "title": "拾级远控连接与配对抽屉",
       "capture_guide": "点击顶栏连接状态胶囊打开「连接与配对」底部抽屉，展开「3. 扫码配对与线路」表单（注意清空或遮蔽真实密钥与 PIN 码后再截图）。",
@@ -271,15 +271,15 @@
         },
         {
           "index": 2,
-          "label": "设为居家",
-          "match_type": "text_any",
-          "values": ["设为居家", "更新居家"]
-        },
-        {
-          "index": 3,
           "label": "扫码与导入配对",
           "match_type": "text",
           "value": "实时扫码"
+        },
+        {
+          "index": 3,
+          "label": "线路选择",
+          "match_type": "text",
+          "value": "公共节点池"
         },
         {
           "index": 4,

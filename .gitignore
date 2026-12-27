@@ -5,3 +5,7 @@ docs/.vitepress/cache/
 Thumbs.db
 *.log
 ui_facts.md
+scripts/raw/
+scripts/preview.html
+__pycache__/
+*.pyc
