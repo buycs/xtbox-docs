@@ -9,7 +9,7 @@ description: 选择合适的安装包，完成 4 项必查权限与机型保活�
 
 ## 1. 下载与选包说明
 
-前往 GitHub [Releases 页面](https://github.com/buycs/listen/releases) 下载最新安装包（支持 **Android 8.0 及以上**系统）：
+前往 [官方下载页](https://xtbox.top/download/listen) 下载最新安装包（支持 **Android 8.0 及以上**系统）：
 
 * **`arm64-v8a`（绝大多数手机选这个）**：近几年主流 64 位安卓手机和平板均使用此版本。
 * **`armeabi-v7a`**：仅用于极少数较老的 32 位安卓设备。
