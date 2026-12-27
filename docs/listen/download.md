@@ -17,9 +17,11 @@ description: 拾级伴听官方多渠道安装包下载、选包指引、安装�
 
 | 渠道 | 说明 | 入口 |
 | :--- | :--- | :--- |
-| **夸克网盘** | 国内推荐，文件夹永久有效 | [前往下载（夸克网盘）](https://listen.xtbox.top/dl/quark) |
-| **百度网盘** | 国内备用，文件夹永久有效 | [前往下载（百度网盘）](https://listen.xtbox.top/dl/baidu) |
+| **夸克网盘** | 国内推荐，文件夹永久有效；链接自动带提取码，如遇浏览器未自动填充请手动输入 `DvDL` | [前往下载（夸克网盘）](https://listen.xtbox.top/dl/quark) |
+| **百度网盘** | 国内备用，文件夹永久有效；链接自动带提取码，如遇浏览器未自动填充请手动输入 `5m5x` | [前往下载（百度网盘）](https://listen.xtbox.top/dl/baidu) |
 | **GitHub Releases** | 官方开源源头，附 SHA-256 校验 | [前往下载（GitHub Releases）](https://listen.xtbox.top/dl/github) |
+
+网盘共享目录统一名为「拾级伴学」，进入后在对应目录选择最新版本 APK 下载即可。
 
 <p style="font-size: 13px; color: var(--vp-c-text-2); margin-top: 8px;">高速直链筹备中。</p>
 
