@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "output_dir": "docs/public/images/listen",
+  "style": {
+    "accent_color": "#2D6A57",
+    "highlight_color": "#D9483B",
+    "box_stroke_width": 5,
+    "box_radius": 14,
+    "badge_radius": 20,
+    "max_file_size_kb": 150,
+    "frame_padding": 24,
+    "frame_radius": 24
+  },
+  "shots": [
+    {
+      "id": "01-home-player",
+      "platform": "android",
+      "doc_file": "docs/listen/index.md",
+      "title": "拾级伴听首页播控与新手引导",
+      "capture_guide": "打开 App 首页（播控 Tab），尽量保留顶部 3 步引导条可见，处于有曲目或待播状态，并已开启 Wi-Fi。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "首页 3 步引导",
+          "match_type": "text_any",
+          "values": ["去设置", "去添加", "去排课"],
+          "expand_to_parent": true
+        },
+        {
+          "index": 2,
+          "label": "顶栏连接状态",
+          "match_type": "content_desc_any",
+          "values": ["Wi-Fi 已连接", "Wi-Fi 未连接"]
+        },
+        {
+          "index": 3,
+          "label": "精听工具入口",
+          "match_type": "text",
+          "value": "精听工具"
+        },
+        {
+          "index": 4,
+          "label": "底部 4 个主页面",
+          "match_type": "text",
+          "value": "计划",
+          "expand_to_parent": true
+        }
+      ]
+    },
+    {
+      "id": "02-permissions-health",
+      "platform": "android",
+      "doc_file": "docs/listen/install-keepalive.md",
+      "title": "权限与保活体检页面",
+      "capture_guide": "进入「设置 → 权限与保活体检」，确保 4 项体检清单与下方「后台维护」中的「自启动与后台」「机型设置指南」同屏可见。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "4 项必查权限",
+          "match_type": "text",
+          "value": "本地音频存储权限"
+        },
+        {
+          "index": 2,
+          "label": "自启动与后台",
+          "match_type": "text",
+          "value": "自启动与后台"
+        },
+        {
+          "index": 3,
+          "label": "机型设置指南",
+          "match_type": "text",
+          "value": "机型设置指南"
+        }
+      ]
+    },
+    {
+      "id": "03-library-actions",
+      "platform": "android",
+      "doc_file": "docs/listen/library.md",
+      "title": "资源库与操作菜单",
+      "capture_guide": "进入「资源」Tab，切到「网盘资源」（或本地资源）并点开任意目录的右侧菜单，使底部弹层「加入排课计划」「离线缓存」可见。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "切换本地/网盘来源",
+          "match_type": "text",
+          "value": "网盘资源"
+        },
+        {
+          "index": 2,
+          "label": "加入排课计划",
+          "match_type": "text",
+          "value": "加入排课计划"
+        },
+        {
+          "index": 3,
+          "label": "离线缓存",
+          "match_type": "text_any",
+          "values": ["离线缓存", "已缓存到本地"]
+        }
+      ]
+    },
+    {
+      "id": "04-cloud-openlist",
+      "platform": "android",
+      "doc_file": "docs/listen/library.md",
+      "title": "网盘与缓存设置页",
+      "capture_guide": "进入「设置 → 网盘与缓存」，使「网盘一键登录」「离线缓存」「内嵌 OpenList 与 WebDAV」同屏可见。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "网盘一键登录",
+          "match_type": "text",
+          "value": "夸克网盘"
+        },
+        {
+          "index": 2,
+          "label": "离线缓存管理",
+          "match_type": "text",
+          "value": "清理"
+        },
+        {
+          "index": 3,
+          "label": "内嵌 OpenList 与 WebDAV",
+          "match_type": "text",
+          "value": "内嵌 OpenList 与 WebDAV"
+        }
+      ]
+    },
+    {
+      "id": "05-schedule-home",
+      "platform": "android",
+      "doc_file": "docs/listen/schedule.md",
+      "title": "排课主页与模式切换",
+      "capture_guide": "进入「计划」Tab，展示「日程时间线 / 计划库」切换、4 种场景模式胶囊及「加时段」按钮（有 1-2 个示例时段观感最佳）。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "日程时间线 / 计划库",
+          "match_type": "text_prefix",
+          "value": "计划库"
+        },
+        {
+          "index": 2,
+          "label": "4 种排课场景模式",
+          "match_type": "text",
+          "value": "上学日"
+        },
+        {
+          "index": 3,
+          "label": "加时段",
+          "match_type": "text",
+          "value": "加时段"
+        },
+        {
+          "index": 4,
+          "label": "更多模式操作",
+          "match_type": "content_desc",
+          "value": "更多模式操作"
+        }
+      ]
+    },
+    {
+      "id": "06-plan-editor",
+      "platform": "android",
+      "doc_file": "docs/listen/schedule.md",
+      "title": "计划编辑器与 4 种播放模式",
+      "capture_guide": "在「计划」页新建或编辑任意计划，选中「滑窗」模式，确保「内容范围」「播放模式 1×4 按钮」与底部「保存计划」清晰可见。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "内容范围",
+          "match_type": "text",
+          "value": "整个目录"
+        },
+        {
+          "index": 2,
+          "label": "播放模式切换",
+          "match_type": "text",
+          "value": "滑窗"
+        },
+        {
+          "index": 3,
+          "label": "保存计划",
+          "match_type": "text",
+          "value": "保存计划"
+        }
+      ]
+    },
+    {
+      "id": "07-android-remote-qr",
+      "platform": "android",
+      "doc_file": "docs/listen/remote.md",
+      "title": "Android 端远程控制与配对入口",
+      "capture_guide": "进入「设置 → 远程控制」，确保脱敏展示（不要露出真实私有密码或公网隐私），可见公网开关、配对二维码入口、局域网直连行和高级设置。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "公网远程控制",
+          "match_type": "text",
+          "value": "公网远程控制"
+        },
+        {
+          "index": 2,
+          "label": "展示配对二维码",
+          "match_type": "text",
+          "value": "展示配对二维码"
+        },
+        {
+          "index": 3,
+          "label": "局域网直连（8080）",
+          "match_type": "content_desc",
+          "value": "复制局域网地址"
+        },
+        {
+          "index": 4,
+          "label": "高级设置",
+          "match_type": "text",
+          "value": "高级设置"
+        }
+      ]
+    },
+    {
+      "id": "08-web-remote-home",
+      "platform": "web",
+      "viewport": { "width": 430, "height": 900 },
+      "doc_file": "docs/listen/remote.md",
+      "title": "拾级远控 Web 端主界面",
+      "capture_guide": "在浏览器打开拾级远控（建议手机视口 430x900，脱敏状态），停留在「播控」页并展开「设备体检」折叠条。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "连接状态胶囊",
+          "match_type": "css",
+          "selector": "header.topbar button.conn-pill[aria-label=\"打开连接与配对\"]"
+        },
+        {
+          "index": 2,
+          "label": "播控主控区",
+          "match_type": "css",
+          "selector": "section.np-stage .deck button.c-play"
+        },
+        {
+          "index": 3,
+          "label": "设备体检",
+          "match_type": "css",
+          "selector": ".group button.row.health-row"
+        },
+        {
+          "index": 4,
+          "label": "底部导航",
+          "match_type": "css",
+          "selector": "nav.bottom-nav .tabbar"
+        }
+      ]
+    },
+    {
+      "id": "09-web-pairing-drawer",
+      "platform": "web",
+      "viewport": { "width": 430, "height": 900 },
+      "doc_file": "docs/listen/remote.md",
+      "title": "拾级远控连接与配对抽屉",
+      "capture_guide": "点击顶栏连接状态胶囊打开「连接与配对」底部抽屉，展开「3. 扫码配对与线路」表单（注意清空或遮蔽真实密钥与 PIN 码后再截图）。",
+      "annotations": [
+        {
+          "index": 1,
+          "label": "外出模式 / 居家模式",
+          "match_type": "css",
+          "selector": ".modal-backdrop[x-show=\"pairingOpen\"] .seg"
+        },
+        {
+          "index": 2,
+          "label": "设为居家",
+          "match_type": "text_any",
+          "values": ["设为居家", "更新居家"]
+        },
+        {
+          "index": 3,
+          "label": "扫码与导入配对",
+          "match_type": "text",
+          "value": "实时扫码"
+        },
+        {
+          "index": 4,
+          "label": "保存并连接播放端",
+          "match_type": "text",
+          "value": "保存并连接播放端"
+        }
+      ]
+    }
+  ]
+}

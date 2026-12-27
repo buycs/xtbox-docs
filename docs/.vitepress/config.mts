@@ -21,6 +21,7 @@ export default defineConfig({
       { text: '拾级伴听与远控', link: '/listen/', activeMatch: '/listen/' },
       { text: '打开拾级远控', link: 'https://listen.xtbox.top' },
       { text: '主站', link: 'https://xtbox.top' },
+      { text: '支持项目', link: '/sponsor' },
       { text: 'GitHub', link: 'https://github.com/buycs/listen' }
     ],
 

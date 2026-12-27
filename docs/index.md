@@ -2,30 +2,48 @@
 layout: home
 
 hero:
-  name: "XTBox 文档中心"
-  text: "多产品使用指南与操作手册"
-  tagline: "汇集拾级系列与后续工具的安装配置、功能教学与常见问题，手机端也能轻松查阅。"
+  name: 拾级文档中心
+  text: 安静陪伴 · 拾级而上
+  tagline: 拾级系列家庭熏听与学习工具官方操作指南——把折腾留给代码，把省心留给每天的陪伴。
   actions:
     - theme: brand
-      text: 拾级伴听 & 拾级远控
+      text: 拾级伴听 & 远控指南
       link: /listen/
     - theme: alt
       text: 打开拾级远控
       link: https://listen.xtbox.top
     - theme: alt
-      text: 访问主站
-      link: https://xtbox.top
+      text: GitHub 开源仓库
+      link: https://github.com/buycs/listen
 
 features:
   - icon: 🎧
     title: 拾级伴听 & 拾级远控
-    details: 专注儿童英语/国学熏听、排课定时播放与跨设备远程控制。覆盖快速上手、后台保活、音频接入与外出配对。
+    details: 备用机定时熏听播放端 + 家长浏览器免 VPN 远程遥控。支持本地与网盘挂载、锁屏快捷播控与熏听账本。
     link: /listen/
-    linkText: 进入操作指南
-  - icon: 🧩
-    title: 更多工具（敬请期待）
-    details: 文档站已为后续产品预留独立路由与侧边栏，新工具上线后将在此新增入口，互不干扰。
-  - icon: 📦
-    title: 持续更新中
-    details: 结合真实使用场景持续完善图文步骤、截图说明与常见问题解答，欢迎通过 GitHub 反馈建议。
+    linkText: 5 分钟快速上手
+  - icon: 🛡️
+    title: 权限体检与保活三步
+    details: 4 项必查系统权限 + 国产机型保活关键设置，避免夜间熄屏定时不响或锁屏被杀后台。
+    link: /listen/install-keepalive
+    linkText: 查看保活指南
+  - icon: 📅
+    title: 多时段排课与磨耳朵模式
+    details: 上学日、休息日、自定义与长假期接管 4 套课表；顺序、滑窗、随机、艾宾浩斯 4 种播放模式按需组合。
+    link: /listen/schedule
+    linkText: 了解排课玩法
+  - icon: 🌱
+    title: 更多「拾级」工具（规划中）
+    details: 面向家庭日常分阶段规划与阅读陪伴的更多配套工具正在陆续打磨，所有使用手册都将统一收口于此。
+    link: https://xtbox.top
+    linkText: 访问主站 xtbox.top
 ---
+
+<div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--vp-c-divider); text-align: center; color: var(--vp-c-text-2); font-size: 14px; line-height: 1.8;">
+  <p>拾级伴听与拾级远控均基于 <strong>AGPL-3.0</strong> 协议开源，无广告、无强制云端账号。</p>
+  <p>
+    更新动态与交流请关注公众号 <strong>「拾级伴学」</strong> ·
+    <a href="/listen/faq">常见问题与反馈</a> ·
+    <a href="/sponsor">支持项目</a>
+  </p>
+</div>
