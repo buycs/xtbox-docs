@@ -3,7 +3,7 @@ layout: home
 
 hero:
   name: 拾级文档中心
-  text: 安静陪伴 · 拾级而上
+  text: 循声而行 拾级而上
   tagline: 拾级系列家庭熏听与学习工具官方操作指南——把折腾留给代码，把省心留给每天的陪伴。
   actions:
     - theme: brand
