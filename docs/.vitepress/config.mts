@@ -32,6 +32,7 @@ export default defineConfig({
           text: '拾级伴听 & 拾级远控',
           items: [
             { text: '5 分钟快速上手', link: '/listen/' },
+            { text: '下载与安装', link: '/listen/download' },
             { text: '安装、权限与后台保活', link: '/listen/install-keepalive' },
             { text: '音频接入：本地 / 网盘 / OpenList', link: '/listen/library' },
             { text: '排课计划与定时熏听', link: '/listen/schedule' },
