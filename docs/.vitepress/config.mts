@@ -14,6 +14,7 @@ export default defineConfig({
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }]
   ],
   themeConfig: {
+    logo: '/logo.svg',
     siteTitle: '拾级伴学',
     // 点击左上角标题/Logo 在当前标签页无缝跳回主站
     logoLink: {
@@ -85,7 +86,7 @@ export default defineConfig({
       options: {
         translations: {
           button: {
-            buttonText: '搜索文档',
+            buttonText: '搜索',
             buttonAriaLabel: '搜索文档'
           },
           modal: {

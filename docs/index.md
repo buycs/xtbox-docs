@@ -1,81 +1,59 @@
 ---
 layout: home
-
-hero:
-  name: 拾级伴学
-  text: 使用手册中心
-  tagline: 面向家庭日常熏听与学习陪伴的工具指南。把折腾留给代码，把省心留给每天的陪伴。
-  actions:
-    - theme: brand
-      text: 阅读拾级伴听使用手册
-      link: /listen/
-    - theme: alt
-      text: 打开拾级远控
-      link: https://listen.xtbox.top
-    - theme: alt
-      text: 下载拾级伴听
-      link: https://xtbox.top/download/listen
-
-features:
-  - icon: 🎧
-    title: 5 分钟快速上手
-    details: 首次启动 3 步冷启动向导、防误触播控与盲操回退 10 秒，快速跑通家庭熏听。
-    link: /listen/
-    linkText: 查看快速上手
-  - icon: 🛡️
-    title: 安装与安卓后台保活
-    details: 选包指引、4 项必查系统权限体检与国产机型保活三步，避免夜间熄屏定时不响或锁屏断播。
-    link: /listen/install-keepalive
-    linkText: 查看保活指南
-  - icon: 📅
-    title: 定时排课与远控配对
-    details: 上学日、休息日、自定义与长假期 4 套课表，搭配顺序、滑窗、随机、艾宾浩斯 4 种熏听模式。
-    link: /listen/schedule
-    linkText: 查看排课教程
-  - icon: 💡
-    title: 常见问题与数据备份
-    details: 定时不响排查、网盘限流恢复、换机脱敏备份与问题反馈渠道汇总。
-    link: /listen/faq
-    linkText: 查看常见问题 FAQ
+title: 拾级伴学 · 使用手册中心
 ---
 
-<div class="xt-hub-section">
-<div class="xt-hub-card">
-<h2 class="xt-hub-title">拾级伴听使用手册 · 全部章节直达</h2>
-<p class="xt-hub-desc">从初次装机、网盘挂载、定时排课到手机浏览器远程控制，按步骤查阅即可。</p>
-<div class="xt-hub-links">
-<a class="xt-hub-link" href="/listen/">
-<span class="xt-hub-link-title">5 分钟快速上手</span>
-<span class="xt-hub-link-sub">3 步冷启动向导与日常播控小设计</span>
-</a>
-<a class="xt-hub-link" href="/listen/install-keepalive">
-<span class="xt-hub-link-title">安装、权限与后台保活</span>
-<span class="xt-hub-link-sub">选包、4 项权限体检与国产机型保活</span>
-</a>
-<a class="xt-hub-link" href="/listen/library">
-<span class="xt-hub-link-title">音频接入：本地 / 网盘 / OpenList</span>
-<span class="xt-hub-link-sub">本地目录、夸克/百度网盘与离线缓存</span>
-</a>
-<a class="xt-hub-link" href="/listen/schedule">
-<span class="xt-hub-link-title">排课计划与定时熏听</span>
-<span class="xt-hub-link-sub">4 套场景课表与 4 种磨耳朵播放模式</span>
-</a>
-<a class="xt-hub-link" href="/listen/remote">
-<span class="xt-hub-link-title">拾级远控：局域网与外出配对</span>
-<span class="xt-hub-link-sub">扫码配对、居家直连与私有 EMQX</span>
-</a>
-<a class="xt-hub-link" href="/listen/faq">
-<span class="xt-hub-link-title">常见问题、数据备份与反馈</span>
-<span class="xt-hub-link-sub">故障排查、脱敏换机备份与反馈渠道</span>
-</a>
-</div>
-<div class="xt-hub-roadmap">
-<strong>后续应用手册规划：</strong>「拾级伴读」「拾级伴测」等后续配套应用的手册发布后，将按产品目录同步汇入本站，敬请期待。
+<div class="xt-doc-hub">
+<div class="xt-hub-header">
+<img class="xt-hub-logo" src="/logo.svg" alt="拾级伴学" width="34" height="34" />
+<div class="xt-hub-titles">
+<h1 class="xt-hub-heading">拾级伴学</h1>
+<p class="xt-hub-subtitle">使用手册中心</p>
 </div>
 </div>
 
-<div class="xt-hub-footer">
-<p>拾级伴听与拾级远控均基于 <strong>AGPL-3.0</strong> 协议开源，无广告、无强制云端账号。</p>
-<p>更新动态与交流请关注公众号 <strong>「拾级伴学」</strong> · <a href="/listen/faq">常见问题与反馈</a> · <a href="https://xtbox.top/sponsor">支持项目</a></p>
+<section class="xt-manual-card" aria-labelledby="listen-manual-title">
+<div class="xt-manual-head">
+<div class="xt-manual-meta">
+<h2 id="listen-manual-title" class="xt-manual-title">拾级伴听 · 使用手册</h2>
+<p class="xt-manual-desc">从初次装机、权限保活、网盘挂载、定时排课到手机浏览器远程控制，共 6 篇实操教程。</p>
 </div>
+<a class="xt-manual-cta" href="/listen/">阅读完整手册 →</a>
+</div>
+
+<div class="xt-manual-grid">
+<a class="xt-manual-item" href="/listen/">
+<span class="xt-manual-item-tag">01 · 入门</span>
+<span class="xt-manual-item-title">5 分钟快速上手</span>
+<span class="xt-manual-item-sub">首页 3 步冷启动向导与日常播控小设计</span>
+</a>
+<a class="xt-manual-item" href="/listen/install-keepalive">
+<span class="xt-manual-item-tag">02 · 保活</span>
+<span class="xt-manual-item-title">安装、权限与后台保活</span>
+<span class="xt-manual-item-sub">选包说明、4 项权限体检与国产机型保活</span>
+</a>
+<a class="xt-manual-item" href="/listen/library">
+<span class="xt-manual-item-tag">03 · 资源</span>
+<span class="xt-manual-item-title">音频接入：本地 / 网盘 / OpenList</span>
+<span class="xt-manual-item-sub">本机目录、夸克/百度网盘与离线缓存</span>
+</a>
+<a class="xt-manual-item" href="/listen/schedule">
+<span class="xt-manual-item-tag">04 · 排课</span>
+<span class="xt-manual-item-title">排课计划与定时熏听</span>
+<span class="xt-manual-item-sub">4 套场景课表与 4 种磨耳朵播放模式</span>
+</a>
+<a class="xt-manual-item" href="/listen/remote">
+<span class="xt-manual-item-tag">05 · 远控</span>
+<span class="xt-manual-item-title">拾级远控：局域网与外出配对</span>
+<span class="xt-manual-item-sub">扫码配对、居家直连与私有 EMQX</span>
+</a>
+<a class="xt-manual-item" href="/listen/faq">
+<span class="xt-manual-item-tag">06 · FAQ</span>
+<span class="xt-manual-item-title">常见问题、数据隐私与反馈</span>
+<span class="xt-manual-item-sub">故障排查、脱敏换机备份与反馈渠道</span>
+</a>
+</div>
+</section>
+
+<p class="xt-hub-note">后续「拾级伴读」「拾级伴测」等产品手册发布后，将在此并列汇入。</p>
 </div>
