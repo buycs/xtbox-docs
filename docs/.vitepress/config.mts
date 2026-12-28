@@ -2,26 +2,32 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'XTBox 文档中心',
-  description: 'XTBox 多产品使用指南与操作手册，涵盖拾级伴听与拾级远控等工具。',
+  title: '拾级伴学 · 使用手册',
+  description: '拾级伴学多产品使用手册与操作指南，当前收录拾级伴听与拾级远控完整教程。',
   lastUpdated: true,
   cleanUrls: true,
   sitemap: {
     hostname: 'https://docs.xtbox.top'
   },
   head: [
-    ['meta', { name: 'theme-color', content: '#2D6A57' }],
+    ['meta', { name: 'theme-color', content: '#3F6A58' }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }]
   ],
   themeConfig: {
-    siteTitle: 'XTBox 文档',
+    siteTitle: '拾级伴学',
+    // 点击左上角标题/Logo 在当前标签页无缝跳回主站
+    logoLink: {
+      link: 'https://xtbox.top/',
+      target: '_self'
+    },
 
+    // 与主站 xtbox.top 对齐的四字节奏导航；主站链接隐藏外链箭头，仅拾级远控保留新标签打开
     nav: [
-      { text: '拾级伴听', link: '/listen/', activeMatch: '/listen/' },
-      { text: '下载中心', link: 'https://xtbox.top/download' },
-      { text: '拾级远控', link: 'https://listen.xtbox.top' },
-      { text: '支持项目', link: 'https://xtbox.top/sponsor' },
-      { text: '返回主站', link: 'https://xtbox.top' }
+      { text: '拾级伴听', link: 'https://xtbox.top/listen', target: '_self', noIcon: true },
+      { text: '下载中心', link: 'https://xtbox.top/download', target: '_self', noIcon: true },
+      { text: '使用手册', link: '/', activeMatch: '^/' },
+      { text: '支持项目', link: 'https://xtbox.top/sponsor', target: '_self', noIcon: true },
+      { text: '拾级远控', link: 'https://listen.xtbox.top', target: '_blank' }
     ],
 
     // 按路径前缀独立配置侧边栏，后续新增其他产品互不干扰
@@ -98,7 +104,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'XTBox 多产品使用指南 · docs.xtbox.top',
+      message: '拾级伴学 · 使用手册中心（docs.xtbox.top）',
       copyright: 'Copyright © 2026 xtbox.top'
     }
   }
