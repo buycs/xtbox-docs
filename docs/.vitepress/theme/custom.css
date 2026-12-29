@@ -5,12 +5,12 @@
  */
 
 :root {
-  /* 对齐主站 max-w-5xl 容器与字体栈 */
-  --xt-container-max-width: 1024px;
+  /* 对齐主站 max-w-5xl (1024px) 容器减去两侧 24px 内边距后的内容宽 976px 与字体栈 */
+  --xt-container-max-width: 976px;
   --xt-font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "PMingLiU", Georgia, serif;
   --vp-font-family-base: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
 
-  /* 保留内页带侧边栏三栏舒适宽度，首页与无侧边栏顶栏另行对齐 1024px */
+  /* 保留内页带侧边栏三栏舒适宽度，首页与无侧边栏顶栏另行对齐主站 max-w-5xl */
   --vp-layout-max-width: 1280px;
   --vp-nav-logo-height: 28px;
 
@@ -122,7 +122,7 @@
   padding: 0 16px;
 }
 
-.VPNavBar:not(.has-sidebar) .container {
+.VPNavBar:not(.has-sidebar) .wrapper > .container {
   max-width: var(--xt-container-max-width);
   width: 100%;
   margin: 0 auto;
@@ -133,28 +133,56 @@
   justify-content: flex-end;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --vp-nav-height: 56px;
+  }
+}
+
 @media (min-width: 640px) {
+  :root {
+    --vp-nav-logo-height: 32px;
+  }
+
   .VPNavBar:not(.has-sidebar) .wrapper {
     padding: 0 24px;
   }
 }
 
-/* 顶栏 Logo 与衬线品牌字 */
+/* 顶栏 Logo 与衬线品牌字（与主站 h-8 w-8 / text-[16.5px] sm:text-lg 对齐） */
+.VPNavBarTitle .title {
+  transition: opacity 0.15s;
+}
+
+.VPNavBarTitle .title:hover {
+  opacity: 0.85;
+}
+
 .VPNavBarTitle .logo {
-  margin-right: 9px;
-  border-radius: 7px;
+  margin-right: 8px;
+  border-radius: 8px;
   box-shadow: 0 1px 2px rgba(63, 106, 88, 0.16);
 }
 
 .VPNavBarTitle .title span {
   font-family: var(--xt-font-serif);
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
   color: var(--vp-c-text-1);
 }
 
-/* 精确隐藏主站 xtbox.top 链接及 logoLink 的外链箭头（保留 listen.xtbox.top 外链箭头） */
+@media (min-width: 640px) {
+  .VPNavBarTitle .logo {
+    margin-right: 10px;
+  }
+
+  .VPNavBarTitle .title span {
+    font-size: 18px;
+  }
+}
+
+/* 精确隐藏主站 xtbox.top 链接及 logoLink 的外链箭头 */
 .VPNavBarMenuLink[href^="https://xtbox.top"]::after,
 .VPNavScreenMenuLink[href^="https://xtbox.top"]::after,
 .VPNavBarTitle .title[href^="https://xtbox.top"]::after,
@@ -163,53 +191,48 @@
   content: none !important;
 }
 
-/* 导航菜单项居中并收敛间距 */
-.VPNavBarMenu {
+/* 导航菜单项视觉与主站对齐（鼠尾草绿激活态与底部短横线） */
+.VPNavBar .VPNavBarMenu {
   align-items: center;
 }
 
-.VPNavBarMenuLink {
-  padding: 0 10px;
-}
-
-@media (min-width: 768px) and (max-width: 959px) {
-  .VPNavBarMenuLink {
-    padding: 0 8px;
-    font-size: 13.5px;
-  }
-}
-
-/* 桌面端顶部「拾级远控」胶囊按钮（移动端抽屉内维持普通列表项） */
-.VPNavBarMenuLink[href^="https://listen.xtbox.top"] {
-  margin-left: 8px;
-  padding: 0 14px;
-  height: 34px;
-  line-height: 34px;
-  border-radius: 9999px;
-  background-color: #3F6A58;
-  color: #FFFFFF !important;
-  font-size: 13.5px;
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+  position: relative;
+  padding: 4px 0;
+  line-height: 20px;
+  font-size: 14px;
   font-weight: 500;
-  box-shadow: 0 1px 2px rgba(63, 106, 88, 0.16);
-  transition: background-color 0.2s, transform 0.2s;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  transition: color 0.15s;
 }
 
-.VPNavBarMenuLink[href^="https://listen.xtbox.top"]:hover {
-  background-color: #325547;
-  color: #FFFFFF !important;
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink:hover {
+  color: var(--vp-c-brand-1);
 }
 
-.dark .VPNavBarMenuLink[href^="https://listen.xtbox.top"]:hover {
-  background-color: #4E7F6B;
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink.active {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
 }
 
-.VPNavBarMenuLink[href^="https://listen.xtbox.top"]::after {
-  color: #FFFFFF;
-  margin-left: 5px;
-  margin-top: 0;
+.VPNavBar .VPNavBarMenu .VPNavBarMenuLink.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--vp-c-brand-1);
 }
 
-/* 收敛搜索框：去掉 flex-grow 撑宽与 Ctrl K 徽章 */
+/* 移动端默认隐藏桌面端右侧操作区 */
+.xt-nav-actions {
+  display: none;
+}
+
+/* 收敛搜索框：移动端保持图标触发，平板与桌面端紧随品牌标题右侧 */
 @media (max-width: 767px) {
   .VPNavBarSearch .DocSearch-Button {
     width: 36px;
@@ -218,25 +241,50 @@
 }
 
 @media (min-width: 768px) {
+  /* 隐藏 VitePress 默认桌面端胶囊滑块、竖线分隔符与多余的 ... 下拉 */
+  .VPNavBarAppearance,
+  .VPNavBarExtra {
+    display: none !important;
+  }
+
+  .VPNavBar .menu + .appearance::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* 桌面与平板端三段式基础 Flex 排布 */
+  .VPNavBar .content-body {
+    justify-content: flex-start;
+  }
+
   .VPNavBarSearch {
     flex-grow: 0 !important;
     padding-left: 0 !important;
-    margin-right: 6px;
+    margin-left: 10px;
+    margin-right: 0;
   }
 
   .VPNavBarSearch .DocSearch-Button {
-    width: auto;
     height: 34px;
-    padding: 0 11px;
     border-radius: 9999px;
-    border: 1px solid var(--vp-c-divider);
-    background-color: var(--vp-c-bg-soft);
-    transition: border-color 0.2s, background-color 0.2s;
+    border: 1px solid #EAE5DD;
+    background-color: rgba(255, 255, 255, 0.85);
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  }
+
+  .dark .VPNavBarSearch .DocSearch-Button {
+    border-color: #2E332F;
+    background-color: rgba(34, 37, 35, 0.85);
   }
 
   .VPNavBarSearch .DocSearch-Button:hover {
-    border-color: var(--vp-c-brand-1);
-    background-color: var(--vp-c-bg-soft);
+    border-color: rgba(63, 106, 88, 0.5);
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .VPNavBarSearch .DocSearch-Button:hover {
+    border-color: rgba(114, 179, 151, 0.5);
+    background-color: rgba(34, 37, 35, 0.85);
   }
 
   .VPNavBarSearch .DocSearch-Button-Keys {
@@ -250,14 +298,33 @@
   }
 
   .VPNavBarSearch .DocSearch-Search-Icon {
-    margin-right: 6px;
     top: 0;
+  }
+
+  .VPNavBar .VPNavBarMenu {
+    gap: 16px;
+    margin: 0 auto;
+  }
+
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+    font-size: 13.5px;
+  }
+
+  /* 右侧操作区：圆形主题切换按钮在左 + 鼠尾草绿胶囊主按钮在右 */
+  .xt-nav-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
   }
 }
 
+/* 平板窄屏（768px–959px）：搜索按钮收敛为圆形图标，给居中导航留足空间 */
 @media (min-width: 768px) and (max-width: 959px) {
   .VPNavBarSearch .DocSearch-Button {
-    padding: 0 9px;
+    width: 34px;
+    padding: 0;
+    justify-content: center;
   }
 
   .VPNavBarSearch .DocSearch-Button-Placeholder {
@@ -267,42 +334,235 @@
   .VPNavBarSearch .DocSearch-Search-Icon {
     margin-right: 0;
   }
+
+  .xt-nav-cta {
+    padding: 0 13px;
+    font-size: 13px;
+  }
 }
 
-/* 收敛深浅色开关：直接收在对齐容器右边界内，隐藏多余的 ... 下拉 */
-@media (min-width: 768px) {
-  .VPNavBarAppearance {
-    display: flex !important;
-    align-items: center;
-    margin-right: 0;
+/* 桌面端（>= 960px）：展开紧凑型「搜索」小按钮与完整 14px 居中导航 */
+@media (min-width: 960px) {
+  .VPNavBarSearch .DocSearch-Button {
+    width: auto;
+    padding: 0 11px;
   }
 
-  .VPNavBarExtra {
-    display: none !important;
+  .VPNavBarSearch .DocSearch-Search-Icon {
+    margin-right: 6px;
   }
 
-  .VPNavBar .menu + .appearance::before {
-    margin-left: 12px;
-    margin-right: 12px;
-    height: 18px;
+  .VPNavBar .VPNavBarMenu .VPNavBarMenuLink {
+    font-size: 14px;
   }
+
+  /* 无侧边栏页面（首页）：4 个导航项相对于整个容器严格水平居中 */
+  .VPNavBar:not(.has-sidebar) .wrapper > .container {
+    position: relative;
+  }
+
+  .VPNavBar:not(.has-sidebar) .content,
+  .VPNavBar:not(.has-sidebar) .content-body {
+    position: static !important;
+  }
+
+  .VPNavBar:not(.has-sidebar) .content-body {
+    justify-content: space-between;
+  }
+
+  .VPNavBar:not(.has-sidebar) .VPNavBarSearch {
+    margin-left: 14px;
+  }
+
+  .VPNavBar:not(.has-sidebar) .VPNavBarMenu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    gap: 24px;
+    z-index: 1;
+  }
+
+  /* 带左侧边栏内页（/listen/*）：保留 VitePress 侧边栏对齐，避免遮挡侧边栏与正文 */
+  .VPNavBar.has-sidebar .VPNavBarSearch {
+    margin-left: 24px;
+  }
+
+  .VPNavBar.has-sidebar .content-body {
+    justify-content: flex-start;
+  }
+
+  .VPNavBar.has-sidebar .VPNavBarMenu {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .VPNavBar:not(.has-sidebar) .VPNavBarMenu {
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .VPNavBar.has-sidebar .VPNavBarMenu {
+    gap: 28px;
+  }
+}
+
+/* 主站同款极简圆形太阳 / 月亮主题切换按钮 */
+.xt-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid #EAE5DD;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #6B6660;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.xt-theme-toggle:hover {
+  border-color: rgba(63, 106, 88, 0.5);
+  color: #3F6A58;
+}
+
+.xt-theme-toggle:focus-visible {
+  outline: 2px solid #3F6A58;
+  outline-offset: 2px;
+}
+
+.dark .xt-theme-toggle {
+  border-color: #2E332F;
+  background-color: rgba(34, 37, 35, 0.85);
+  color: #B2B0AA;
+}
+
+.dark .xt-theme-toggle:hover {
+  border-color: rgba(114, 179, 151, 0.5);
+  color: #72B397;
+}
+
+.dark .xt-theme-toggle:focus-visible {
+  outline-color: #72B397;
+}
+
+.xt-icon-moon,
+.xt-icon-sun {
+  width: 18px;
+  height: 18px;
+}
+
+.xt-icon-moon {
+  display: block;
+}
+
+.xt-icon-sun {
+  display: none;
+}
+
+.dark .xt-icon-moon {
+  display: none;
+}
+
+.dark .xt-icon-sun {
+  display: block;
+}
+
+/* 桌面端鼠尾草绿胶囊主按钮「进入拾级远控 ↗」 */
+.xt-nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  background-color: #3F6A58;
+  color: #FFFFFF !important;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.xt-nav-cta:hover {
+  background-color: #325547;
+  color: #FFFFFF !important;
+}
+
+.dark .xt-nav-cta {
+  background-color: #72B397;
+  color: #141A17 !important;
+}
+
+.dark .xt-nav-cta:hover {
+  background-color: #86C3A8;
+  color: #141A17 !important;
+}
+
+/* 移动端抽屉内「进入拾级远控 ↗」按钮 */
+.xt-screen-cta-wrap {
+  margin-top: 16px;
+}
+
+.xt-screen-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background-color: #3F6A58;
+  color: #FFFFFF !important;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.xt-screen-cta:hover {
+  background-color: #325547;
+  color: #FFFFFF !important;
+}
+
+.dark .xt-screen-cta {
+  background-color: #72B397;
+  color: #141A17 !important;
+}
+
+.dark .xt-screen-cta:hover {
+  background-color: #86C3A8;
+  color: #141A17 !important;
 }
 
 /* ================================
- * 极简文档首页（与顶栏 1024px 0px 齐平）
+ * 极简文档首页（与主站 max-w-5xl 0px 齐平）
  * ================================ */
 .VPHome {
   margin-bottom: 48px !important;
 }
 
 .VPHome .vp-doc.container {
-  max-width: calc(var(--xt-container-max-width) + 32px) !important;
+  max-width: 1024px !important;
   padding: 0 16px !important;
 }
 
 @media (min-width: 640px) {
   .VPHome .vp-doc.container {
-    max-width: calc(var(--xt-container-max-width) + 48px) !important;
+    max-width: 1024px !important;
     padding: 0 24px !important;
   }
 }

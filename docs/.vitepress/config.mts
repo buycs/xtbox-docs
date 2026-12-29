@@ -10,6 +10,22 @@ export default defineConfig({
     hostname: 'https://docs.xtbox.top'
   },
   head: [
+    [
+      'script',
+      { id: 'sync-xtbox-theme' },
+      `(() => {
+        try {
+          const m = document.cookie.match(/(?:^|;\\s*)xtbox_theme=([^;]+)/);
+          const v = m ? decodeURIComponent(m[1]) : '';
+          if (v === 'dark' || v === 'light') {
+            try {
+              localStorage.setItem('vitepress-theme-appearance', v);
+            } catch (_) {}
+            document.documentElement.classList.toggle('dark', v === 'dark');
+          }
+        } catch (_) {}
+      })();`
+    ],
     ['meta', { name: 'theme-color', content: '#3F6A58' }],
     ['meta', { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' }]
   ],
@@ -22,13 +38,12 @@ export default defineConfig({
       target: '_self'
     },
 
-    // 与主站 xtbox.top 对齐的四字节奏导航；主站链接隐藏外链箭头，仅拾级远控保留新标签打开
+    // 与主站 xtbox.top 对齐的 4 个四字居中导航；主站链接隐藏外链箭头，「进入拾级远控 ↗」在 Layout.vue 插槽中渲染
     nav: [
       { text: '拾级伴听', link: 'https://xtbox.top/listen', target: '_self', noIcon: true },
       { text: '下载中心', link: 'https://xtbox.top/download', target: '_self', noIcon: true },
       { text: '使用手册', link: '/', activeMatch: '^/' },
-      { text: '支持项目', link: 'https://xtbox.top/sponsor', target: '_self', noIcon: true },
-      { text: '拾级远控', link: 'https://listen.xtbox.top', target: '_blank' }
+      { text: '支持项目', link: 'https://xtbox.top/sponsor', target: '_self', noIcon: true }
     ],
 
     // 按路径前缀独立配置侧边栏，后续新增其他产品互不干扰
